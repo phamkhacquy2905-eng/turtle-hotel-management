@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảng Điều Khiển</title>
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+<div th:replace="~{layout/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <div class="welcome-banner">
+        <h1>Bảng Điều Khiển</h1>
+        <p>Tổng quan hệ thống TurtleHotel.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card revenue">
+            <div class="icon">💰</div>
+            <div class="info">
+                <h3>Tổng Doanh Thu</h3>
+                <p th:text="${#numbers.formatDecimal(stats.totalRevenue, 0, 'COMMA', 0, 'POINT') + ' VND'}"></p>
+            </div>
+        </div>
+
+        <div class="stat-card occupancy">
+            <div class="icon">🛌</div>
+            <div class="info">
+                <h3>Phòng Đang Ở</h3>
+                <p th:text="${stats.currentOccupancyCount + ' / ' + stats.totalRooms}"></p>
+            </div>
+        </div>
+
+        <div class="stat-card rooms">
+            <div class="icon">📈</div>
+            <div class="info">
+                <h3>Tỷ Lệ Lấp Đầy</h3>
+                <p th:text="${#numbers.formatDecimal(stats.occupancyPercentage, 1, 1) + '%'}"></p>
+            </div>
+        </div>
+
+    </div> <footer class="footer" th:replace="~{layout/footer :: footer}"></footer>
+</main>
+
+</body>
+</html>

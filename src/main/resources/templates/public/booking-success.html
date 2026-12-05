@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt Phòng Thành Công</title>
+    <link rel="stylesheet" th:href="@{/css/public-style.css}">
+    <style>
+        .success-container {
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .icon-success {
+            font-size: 80px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .btn-home {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="public-header">
+    <a th:href="@{/}" class="brand-logo">TurtleHotel</a>
+</header>
+
+<main class="success-container">
+    <div class="icon-success">✅</div>
+    <h1>Đặt Phòng Thành Công!</h1>
+    <p>Cảm ơn bạn đã lựa chọn TurtleHotel.</p>
+    <p>Thông tin đặt phòng của bạn đã được gửi đến hệ thống. Nhân viên lễ tân sẽ liên hệ với bạn sớm nhất để xác nhận.</p>
+
+    <a th:href="@{/}" class="btn-home">Về Trang Chủ</a>
+</main>
+
+</body>
+</html>

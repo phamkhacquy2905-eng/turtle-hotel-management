@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Nhân Viên</title>
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+<div th:replace="~{layout/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <div class="welcome-banner">
+        <h1 th:text="${pageTitle}">Quản Lý Nhân Viên</h1>
+        <p>Thêm và quản lý tài khoản nhân viên hệ thống.</p>
+    </div>
+
+    <div class="card">
+        <h2 th:text="${pageTitle}">Tạo Tài Khoản Nhân Viên</h2>
+        <form th:action="@{/admin/staff/save}" th:object="${newStaff}" method="post">
+            <input type="hidden" th:field="*{staffId}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullName">Họ Tên</label>
+                    <input type="text" id="fullName" th:field="*{fullName}" required>
+                </div>
+                <div class="form-group">
+                    <label for="username">Tên Đăng Nhập (username)</label>
+                    <input type="text" id="username" th:field="*{username}"
+                           th:readonly="${newStaff.staffId != null}" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mật Khẩu</label>
+                    <input type="password" id="password" th:field="*{password}"
+                           th:required="${newStaff.staffId == null}"
+                           th:placeholder="${newStaff.staffId != null} ? '(Để trống nếu không đổi)' : ''">
+                </div>
+                <div class="form-group">
+                    <label for="role">Quyền Hạn</label>
+                    <select id="role" th:field="*{role}" required>
+                        <option value="">-- Chọn quyền --</option>
+                        <option value="ADMIN">Quản Trị Viên (Admin)</option>
+                        <option value="RECEPTIONIST">Lễ Tân (Receptionist)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Lưu Nhân Viên</button>
+                <a th:href="@{/admin/staff}" class="btn" style="background-color: #6c757d; color: white;">Hủy</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Danh Sách Nhân Viên</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Họ Tên</th>
+                    <th>Tên Đăng Nhập</th>
+                    <th>Quyền Hạn</th>
+                    <th>Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="staff : ${allStaff}">
+                    <td th:text="${staff.fullName}"></td>
+                    <td th:text="${staff.username}"></td>
+                    <td th:text="${staff.role}"></td>
+                    <td>
+                        <a th:href="@{/admin/staff/edit/{id}(id=${staff.staffId})}"
+                           class="btn"
+                           style="background-color: #ffc107; color: black; padding: 5px 10px; font-size: 0.9rem; margin-right: 5px;">
+                            Sửa
+                        </a>
+
+                        <a th:href="@{/admin/staff/delete/{id}(id=${staff.staffId})}"
+                           th:onclick="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?')"
+                           class="btn"
+                           style="background-color: #dc3545; color: white; padding: 5px 10px; font-size: 0.9rem;">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer" th:replace="~{layout/footer :: footer}"></footer>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Phòng - TurtleHotel</title>
+    <link rel="stylesheet" th:href="@{/css/public-style.css}">
+</head>
+<body>
+
+<!-- Header -->
+<header class="public-header">
+    <a th:href="@{/}" class="brand-logo">TurtleHotel</a>
+    <nav class="nav-links">
+        <a th:href="@{/}">Trang Chủ</a>
+        <a th:href="@{/public/rooms}" style="color: #007bff;">Xem Phòng</a>
+        <a th:href="@{/admin/dashboard}" class="btn-booking">Đăng Nhập Quản Trị</a>
+    </nav>
+</header>
+
+<!-- Nội dung chính -->
+<main class="container">
+    <h2 class="section-title">Phòng Đang Trống</h2>
+
+    <div class="room-grid">
+        <<!-- Lặp qua danh sách phòng -->
+        <div class="room-card" th:each="room : ${rooms}">
+
+            <!-- PHẦN XỬ LÝ ẢNH:
+                 Nếu phòng có tên ảnh (imageName không rỗng) -> hiển thị ảnh đó.
+                 Nếu không có tên ảnh -> hiển thị ảnh mặc định.
+                 Nếu ảnh bị lỗi (không tải được) -> tự động chuyển về ảnh mặc định.
+            -->
+            <img th:src="${room.imageName != null && !room.imageName.isEmpty()}
+                     ? @{'/images/' + ${room.imageName}}
+                     : @{/images/default-room.jpg}"
+                 alt="Ảnh phòng"
+                 style="width: 100%; height: 200px; object-fit: cover;"
+                 onerror="this.onerror=null; this.src='/images/default-room.jpg'">
+
+            <div class="room-card-content">
+                <h3 th:text="${'Phòng ' + room.roomNumber + ' - ' + room.roomType}"></h3>
+                <p class="price" th:text="${#numbers.formatDecimal(room.pricePerNight, 0, 'COMMA', 0, 'POINT') + ' VND / đêm'}"></p>
+
+                <!-- Nút đặt phòng dẫn đến trang điền form -->
+                <a th:href="@{/public/booking/{id}(id=${room.roomId})}" class="btn-details">Đặt Ngay</a>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(rooms)}" style="text-align: center; width: 100%;">
+            <p>Hiện tại không có phòng nào trống. Vui lòng liên hệ lễ tân.</p>
+        </div>
+    </div>
+</main>
+
+<footer class="public-footer">
+    <p>© 2025 TurtleHotel Management.</p>
+</footer>
+
+</body>
+</html>

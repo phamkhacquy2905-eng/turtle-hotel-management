@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Đặt Phòng</title>
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: header}"></div>
+
+<div th:replace="~{layout/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <div class="welcome-banner banner-image">
+        <h1>Quản Lý Đặt Phòng</h1>
+        <p>Tạo và theo dõi các lượt đặt phòng của khách hàng.</p>
+    </div>
+
+    <div class="card">
+        <h2>Tạo Đặt Phòng Mới</h2>
+        <form th:action="@{/admin/bookings/save}" th:object="${newBooking}" method="post">
+            <input type="hidden" th:field="*{bookingId}">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="customerName">Tên Khách Hàng</label>
+                    <input type="text" id="customerName" th:field="*{customerName}" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Số Điện Thoại</label>
+                    <input type="text" id="customerPhone" th:field="*{customerPhone}" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" th:field="*{customerEmail}">
+                </div>
+
+                <div class="form-group">
+                    <label for="checkInDate">Ngày Nhận Phòng</label>
+                    <input type="date" id="checkInDate" th:field="*{checkInDate}" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOutDate">Ngày Trả Phòng</label>
+                    <input type="date" id="checkOutDate" th:field="*{checkOutDate}" required>
+                </div>
+                <div class="form-group">
+                    <label for="roomId">Chọn Phòng</label>
+                    <select id="roomId" th:field="*{roomId}" required>
+                        <option value="">-- Chọn phòng trống --</option>
+                        <option th:each="room : ${allRooms}"
+                                th:if="${room.status == 'TRONG'}"
+                                th:value="${room.roomId}"
+                                th:text="${room.roomNumber + ' - ' + room.roomType}">
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Tạo Đặt Phòng</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Danh Sách Đặt Phòng Hiện Tại</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+
+                <thead>
+                <tr>
+                    <th>ID Đặt Phòng</th>
+                    <th>Tên Khách Hàng</th>
+                    <th>Phòng</th>
+                    <th>Ngày Nhận</th>
+                    <th>Ngày Trả</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái</th>
+                    <th>Hành động</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="booking : ${allBookings}">
+                    <td th:text="${booking.bookingId}"></td>
+                    <td th:text="${booking.customerName}"></td>
+
+                    <td th:text="${roomMap.get(booking.roomId)} ?: 'N/A'"></td>
+
+                    <td th:text="${booking.checkInDate}"></td>
+                    <td th:text="${booking.checkOutDate}"></td>
+
+                    <td th:text="${booking.totalPrice.doubleValue() == 0.0
+                                            ? 'Chưa tính'
+                                            : #numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT') + ' VND'}">
+                    </td>
+
+                    <td th:text="${booking.status}"></td>
+
+                    <td>
+                        <form th:if="${booking.status == 'DA_DAT'}"
+                              th:action="@{/admin/bookings/checkin/{id}(id=${booking.bookingId})}"
+                              method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">
+                                Check-in
+                            </button>
+                        </form>
+
+                        <form th:if="${booking.status == 'DA_CHECKIN'}"
+                              th:action="@{/admin/bookings/checkout/{id}(id=${booking.bookingId})}"
+                              method="post" style="display:inline;">
+                            <button type="submit" class="btn" style="background-color: #dc3545; color: white; padding: 5px 10px; font-size: 0.9rem;">
+                                Check-out
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer" th:replace="~{layout/footer :: footer}"></footer>
+</main>
+
+</body>
+</html>

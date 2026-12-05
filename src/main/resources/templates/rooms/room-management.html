@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Phòng</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+
+<!-- Header -->
+<div th:replace="~{layout/header :: header}"></div>
+
+<!-- Sidebar -->
+<div th:replace="~{layout/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <!-- Banner -->
+    <div class="welcome-banner">
+        <h1 th:text="${pageTitle}">Quản Lý Phòng</h1>
+        <p>Tạo, sửa, xóa và quản lý các phòng của khách sạn.</p>
+    </div>
+
+    <!-- Form Thêm Mới / Cập Nhật -->
+    <div class="card">
+        <h2 th:text="${pageTitle}">Thêm / Cập Nhật Phòng</h2>
+
+        <form th:action="@{/admin/rooms/save}" th:object="${newRoom}" method="post">
+            <!-- Giữ ID để biết là update -->
+            <input type="hidden" th:field="*{roomId}">
+
+            <div class="form-grid">
+
+                <!-- Số phòng -->
+                <div class="form-group">
+                    <label for="roomNumber">Số phòng</label>
+                    <input type="text" id="roomNumber" th:field="*{roomNumber}" required placeholder="VD: 101">
+                </div>
+
+                <!-- Loại phòng -->
+                <div class="form-group">
+                    <label for="roomType">Loại phòng</label>
+                    <select id="roomType" th:field="*{roomType}" required>
+                        <option value="">-- Chọn loại --</option>
+                        <option value="Standard">Standard</option>
+                        <option value="VIP">VIP</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                </div>
+
+                <!-- Giá phòng -->
+                <div class="form-group">
+                    <label for="pricePerNight">Giá/Đêm (VND)</label>
+                    <input type="number" id="pricePerNight" th:field="*{pricePerNight}" required placeholder="VD: 500000">
+                </div>
+
+                <!-- Trạng thái -->
+                <div class="form-group">
+                    <label for="status">Trạng thái</label>
+                    <select id="status" th:field="*{status}" required>
+                        <option value="TRONG">Trống</option>
+                        <option value="DA_DAT">Đã Đặt</option>
+                        <option value="DANG_O">Đang ở</option>
+                        <option value="DANG_DON">Đang dọn</option>
+                    </select>
+                </div>
+
+                <!-- Tên ảnh -->
+                <div class="form-group">
+                    <label for="imageName">Tên File Ảnh</label>
+                    <input type="text" id="imageName" th:field="*{imageName}" placeholder="VD: vip.jpg">
+                    <small style="color: gray; font-size: 0.8rem; margin-top: 5px;">* Đảm bảo ảnh đã có trong thư mục static/images</small>
+                </div>
+            </div>
+
+            <!-- Nút hành động -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Lưu Phòng</button>
+                <!-- Nút Hủy quay về trang danh sách -->
+                <a th:href="@{/admin/rooms}" class="btn" style="background-color: #6c757d; color: white;">Hủy</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bảng Hiển Thị Danh Sách -->
+    <div class="card">
+        <h2>Danh Sách Phòng Hiện Tại</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Số Phòng</th>
+                    <th>Loại Phòng</th>
+                    <th>Giá/Đêm</th>
+                    <th>Trạng Thái</th>
+                    <th>Ảnh</th> <!-- Thêm cột hiển thị ảnh nhỏ cho Admin dễ xem -->
+                    <th>Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="room : ${rooms}">
+                    <td th:text="${room.roomNumber}"></td>
+                    <td th:text="${room.roomType}"></td>
+                    <td th:text="${#numbers.formatDecimal(room.pricePerNight, 0, 'COMMA', 0, 'POINT') + ' VND'}"></td>
+
+                    <!-- Trạng thái có màu sắc -->
+                    <td>
+                                <span th:text="${room.status}"
+                                      th:style="${room.status == 'TRONG' ? 'color: green; font-weight: bold;' : (room.status == 'DANG_O' ? 'color: red;' : 'color: orange;')}">
+                                </span>
+                    </td>
+
+                    <!-- Hiển thị ảnh nhỏ (Thumbnail) -->
+                    <td>
+                        <img th:if="${room.imageName != null && !room.imageName.isEmpty()}"
+                             th:src="@{'/images/' + ${room.imageName}}"
+                             alt="img"
+                             style="width: 50px; height: 30px; object-fit: cover; border-radius: 4px;">
+                        <span th:unless="${room.imageName != null && !room.imageName.isEmpty()}" style="color: #ccc;">No img</span>
+                    </td>
+
+                    <td>
+                        <!-- Nút Sửa -->
+                        <a th:href="@{/admin/rooms/edit/{id}(id=${room.roomId})}"
+                           class="btn"
+                           style="background-color: #ffc107; color: black; padding: 5px 10px; font-size: 0.9rem; margin-right: 5px;">
+                            Sửa
+                        </a>
+
+                        <!-- Nút Xóa -->
+                        <a th:href="@{/admin/rooms/delete/{id}(id=${room.roomId})}"
+                           th:onclick="return confirm('Bạn có chắc chắn muốn xóa phòng này? Việc này không thể hoàn tác.')"
+                           class="btn"
+                           style="background-color: #dc3545; color: white; padding: 5px 10px; font-size: 0.9rem;">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer" th:replace="~{layout/footer :: footer}"></footer>
+</body>
+</html>

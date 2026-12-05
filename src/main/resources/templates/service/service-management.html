@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Dịch Vụ</title>
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header}"></div>
+<div th:replace="~{layout/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+    <div class="welcome-banner">
+        <h1>Quản Lý Dịch Vụ</h1>
+        <p>Chọn một lượt đặt phòng đang hoạt động (Đã Check-in) để thêm dịch vụ.</p>
+    </div>
+
+    <div class="card">
+        <h2>Chọn Booking (Đang Check-in)</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID Đặt Phòng</th>
+                    <th>Tên Khách Hàng</th>
+                    <th>Phòng</th>
+                    <th>Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${checkedInBookings}">
+                    <td th:text="${booking.bookingId}"></td>
+                    <td th:text="${booking.customerName}"></td>
+                    <td th:text="${booking.roomId}"></td> <td>
+                    <a th:href="@{/admin/services/booking/{id}(id=${booking.bookingId})}"
+                       class="btn btn-primary"
+                       style="padding: 5px 10px; font-size: 0.9rem;">
+                        Thêm Dịch Vụ
+                    </a>
+                </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(checkedInBookings)}">
+                    <td colspan="4">Không có booking nào đang check-in.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class::"footer" th:replace="~{layout/footer :: footer}"></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<nav class="sidebar"
+     th:fragment="sidebar"
+     xmlns:th="http://www.thymeleaf.org">
+
+    <ul class="sidebar-nav">
+
+        <li th:classappend="${currentUri.contains('/admin/dashboard')} ? 'active' : ''">
+            <a th:href="@{/admin/dashboard}">Bảng Điều Khiển</a>
+        </li>
+
+        <li th:classappend="${currentUri.contains('/admin/rooms')} ? 'active' : ''">
+            <a th:href="@{/admin/rooms}">Quản Lý Phòng</a>
+        </li>
+
+        <li th:classappend="${currentUri.contains('/admin/bookings')} ? 'active' : ''">
+            <a th:href="@{/admin/bookings}">Quản Lý Đặt Phòng</a>
+        </li>
+
+        <li th:classappend="${currentUri.contains('/admin/services')} ? 'active' : ''">
+            <a th:href="@{/admin/services}">Quản Lý Dịch Vụ</a>
+        </li>
+
+        <li th:classappend="${currentUri.contains('/admin/staff')} ? 'active' : ''">
+            <a th:href="@{/admin/staff}">Quản Lý Nhân Viên</a>
+        </li>
+
+        <li style="margin-top: 30px; background-color: #c0392b;">
+            <a th:href="@{/logout}">Đăng Xuất</a>
+        </li>
+
+    </ul>
+</nav>

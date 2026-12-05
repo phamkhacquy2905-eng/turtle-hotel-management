@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chào mừng đến TurtleHotel</title>
+    <link rel="stylesheet" th:href="@{/css/public-style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+
+<header class="public-header">
+    <a th:href="@{/}" class="brand-logo">TurtleHotel</a>
+    <nav class="nav-links">
+        <a th:href="@{/}">Trang Chủ</a>
+        <a th:href="@{/public/rooms}">Xem Phòng</a>
+        <a th:href="@{/admin/dashboard}" class="btn-booking">Đăng Nhập Quản Trị</a>
+    </nav>
+</header>
+
+<section class="hero-banner">
+    <h1>Chào mừng đến TurtleHotel</h1>
+    <p>Trải nghiệm kỳ nghỉ hoàn hảo tại thiên đường khách sạn.</p>
+</section>
+
+<!-- Nội dung chính -->
+<main class="container">
+    <h2 class="section-title">Phòng Nổi Bật</h2>
+
+    <!-- Bắt đầu Băng chuyền -->
+    <div class="carousel-wrapper">
+
+        <!-- Nút Trái -->
+        <button class="scroll-btn left" onclick="scrollCarousel(-1)">&#10094;</button>
+
+        <!-- Đường ray chứa các thẻ -->
+        <div class="carousel-track" id="roomCarousel">
+
+            <!-- Lặp qua danh sách phòng -->
+            <div class="room-card" th:each="room : ${featuredRooms}">
+                <!-- Hiển thị ảnh -->
+                <img th:src="${room.imageName != null && !room.imageName.isEmpty()}
+                                 ? @{'/images/' + ${room.imageName}}
+                                 : @{/images/default-room.jpg}"
+                     alt="Ảnh phòng"
+                     onerror="this.src='/images/default-room.jpg'">
+
+                <div class="room-card-content">
+                    <h3 th:text="${'Phòng ' + room.roomNumber + ' - ' + room.roomType}"></h3>
+                    <p class="price" th:text="${#numbers.formatDecimal(room.pricePerNight, 0, 'COMMA', 0, 'POINT') + ' VND'}"></p>
+                    <a th:href="@{/public/booking/{id}(id=${room.roomId})}" class="btn-details">Đặt Ngay</a>
+                </div>
+            </div>
+
+            <!-- Thông báo nếu không có phòng -->
+            <div th:if="${#lists.isEmpty(featuredRooms)}" style="text-align: center; width: 100%; padding: 20px;">
+                <p>Hiện tại đã hết phòng trống.</p>
+            </div>
+
+        </div>
+
+        <!-- Nút Phải -->
+        <button class="scroll-btn right" onclick="scrollCarousel(1)">&#10095;</button>
+
+    </div>
+    <!-- Kết thúc Băng chuyền -->
+
+    <!-- JAVASCRIPT XỬ LÝ CUỘN -->
+    <script>
+        function scrollCarousel(direction) {
+            const track = document.getElementById('roomCarousel');
+            const scrollAmount = 320; // Chiều rộng thẻ (300) + khoảng cách (20)
+
+            // direction = 1 (Phải), -1 (Trái)
+            track.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</main>
+
+<footer class="public-footer">
+    <p>© 2025 TurtleHotel Management. Mọi quyền được bảo lưu.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Dịch Vụ</title>
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header}"></div>
+<div th:replace="~{layout/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+    <div class="welcome-banner">
+        <h1>Thêm Dịch Vụ cho Booking: <span th:text="${booking.bookingId}"></span></h1>
+        <p>Khách hàng: <span th:text="${booking.customerName}"></span></p>
+    </div>
+
+    <div class="card">
+        <h2>Thêm Dịch Vụ Mới</h2>
+        <form th:action="@{/admin/services/add}" method="post">
+            <input type="hidden" name="bookingId" th:value="${booking.bookingId}">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="serviceId">Chọn Dịch Vụ</label>
+                    <select id="serviceId" name="serviceId" required>
+                        <option value="">-- Chọn dịch vụ --</option>
+                        <option th:each="service : ${allServices}"
+                                th:value="${service.serviceId}"
+                                th:text="${service.serviceName + ' - ' + #numbers.formatDecimal(service.price, 0, 'COMMA', 0, 'POINT') + ' VND'}">
+                        </option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Số Lượng</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Thêm Dịch Vụ</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Dịch Vụ Đã Sử Dụng</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Tên Dịch Vụ</th>
+                    <th>Số Lượng</th>
+                    <th>Thành Tiền</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="usage : ${usedServices}">
+                    <td th:text="${serviceNameMap.get(usage.serviceId)} ?: 'N/A'"></td>
+                    <td th:text="${usage.quantity}"></td>
+                    <td th:text="${#numbers.formatDecimal(usage.totalPrice, 0, 'COMMA', 0, 'POINT') + ' VND'}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(usedServices)}">
+                    <td colspan="3">Chưa sử dụng dịch vụ nào.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer" th:replace="~{layout/footer :: footer}"></footer>
+</main>
+</body>
+</html>

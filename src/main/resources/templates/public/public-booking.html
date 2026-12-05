@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt Phòng - TurtleHotel</title>
+    <link rel="stylesheet" th:href="@{/css/public-style.css}">
+    <!-- Tái sử dụng một chút CSS của admin cho form đẹp hơn -->
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+    <style>
+        /* Ghi đè một chút để phù hợp trang public */
+        body { background-color: #f9f9f9; }
+        .booking-container { max-width: 800px; margin: 40px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .room-info { background-color: #e6f7ff; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #b6e0ff; }
+        .room-info h3 { margin-top: 0; color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<header class="public-header">
+    <a th:href="@{/}" class="brand-logo">TurtleHotel</a>
+</header>
+
+<main class="booking-container">
+    <h1 style="text-align: center; margin-bottom: 30px;">Hoàn Tất Đặt Phòng</h1>
+
+    <!-- Thông tin phòng khách đang chọn -->
+    <div class="room-info">
+        <h3>Thông Tin Phòng</h3>
+        <p><strong>Số phòng:</strong> <span th:text="${room.roomNumber}"></span></p>
+        <p><strong>Loại phòng:</strong> <span th:text="${room.roomType}"></span></p>
+        <p><strong>Giá:</strong> <span th:text="${#numbers.formatDecimal(room.pricePerNight, 0, 'COMMA', 0, 'POINT') + ' VND / đêm'}"></span></p>
+    </div>
+
+    <!-- Form điền thông tin -->
+    <form th:action="@{/public/booking/save}" th:object="${newBooking}" method="post">
+        <input type="hidden" th:field="*{roomId}">
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Họ và Tên *</label>
+                <input type="text" th:field="*{customerName}" required placeholder="Nhập tên của bạn">
+            </div>
+            <div class="form-group">
+                <label>Số Điện Thoại *</label>
+                <input type="text" th:field="*{customerPhone}" required placeholder="Nhập số điện thoại">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" th:field="*{customerEmail}" placeholder="Nhập email (tùy chọn)">
+            </div>
+
+            <div class="form-group">
+                <label>Ngày Nhận Phòng *</label>
+                <input type="date" th:field="*{checkInDate}" required>
+            </div>
+            <div class="form-group">
+                <label>Ngày Trả Phòng *</label>
+                <input type="date" th:field="*{checkOutDate}" required>
+            </div>
+        </div>
+
+        <div class="form-actions" style="text-align: center; margin-top: 30px;">
+            <button type="submit" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">Xác Nhận Đặt Phòng</button>
+            <a th:href="@{/public/rooms}" style="display: block; margin-top: 15px; color: #666;">Quay lại danh sách</a>
+        </div>
+    </form>
+</main>
+
+<footer class="public-footer">
+    <p>© 2025 TurtleHotel Management.</p>
+</footer>
+
+</body>
+</html>
